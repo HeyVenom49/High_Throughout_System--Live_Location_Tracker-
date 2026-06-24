@@ -7,6 +7,8 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
+    "kafka:setup": "bun kafka-admin.js",
+    "start": "bun index.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {

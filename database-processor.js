@@ -1,6 +1,9 @@
 import { kafkaClient } from "./kafka-client.js";
+import { ensureKafkaTopics } from "./kafka-admin.js";
 
 async function init() {
+  await ensureKafkaTopics();
+
   const kafkaConsumer = kafkaClient.consumer({
     groupId: `database-processor`,
   });

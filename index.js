@@ -3,11 +3,15 @@ import path from "node:path";
 import express from "express";
 import { Server } from "socket.io";
 import { kafkaClient } from "./kafka-client.js";
+import { ensureKafkaTopics } from "./kafka-admin.js";
+
 async function main() {
   const PORT = process.env.PORT ?? 8000;
   const app = express();
   const server = http.createServer(app);
   const io = new Server();
+
+  await ensureKafkaTopics();
 
   const kafkaProducer = kafkaClient.producer();
   await kafkaProducer.connect();
